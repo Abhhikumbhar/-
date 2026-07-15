@@ -1,0 +1,388 @@
+/* =========================================================
+   श्री क्षेत्र स्वयंभू गणेश मंदिर — किसानपूर (रसुलवाडी), कवलापूर
+   Design tokens
+   Color:
+     --maroon      #2B140C  (deep temple-wood brown - base ground)
+     --maroon-2    #40200F  (lighter brown for cards/panels)
+     --gold        #C9A227  (temple brass/gold - primary accent)
+     --gold-light  #E9C766  (highlight gold)
+     --saffron     #E8631C  (kumkum / saffron - secondary accent)
+     --cream       #FBF3E1  (temple wall cream - light bg)
+     --ivory       #FFFBF2  (card bg on light sections)
+     --maroon-text #241009
+   Type:
+     Display (hero, big headings): 'Tiro Devanagari Marathi' italic - carved/elegant Devanagari
+     Section headings: 'Tiro Devanagari Marathi' - elegant serif Devanagari
+     Body: 'Mukta' - clean Devanagari sans, highly readable
+   Signature motif: hand-drawn marigold-garland (झेंडूची माळ) divider +
+     kalash-silhouette section break, echoing the garlands draped over the
+     temple's wooden gables in the submitted photographs.
+   ========================================================= */
+
+:root{
+  --maroon:#2B140C;
+  --maroon-2:#40200F;
+  --maroon-3:#582C16;
+  --gold:#C9A227;
+  --gold-light:#E9C766;
+  --saffron:#E8631C;
+  --saffron-deep:#C94A16;
+  --cream:#FBF3E1;
+  --ivory:#FFFBF2;
+  --maroon-text:#241009;
+  --shadow: 0 20px 50px -20px rgba(43,20,12,.45);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--maroon-text);
+  font-family:'Mukta',sans-serif;
+  font-size:16.5px;
+  line-height:1.75;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,.font-display{
+  font-family:'Tiro Devanagari Marathi',serif;
+  color:var(--maroon);
+  margin:0 0 .5rem;
+  font-weight:400;
+}
+.hero-title{
+  font-family:'Tiro Devanagari Marathi',serif;
+  font-style:italic;
+}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+.container-wide{max-width:1180px;margin:0 auto;padding:0 24px;}
+.eyebrow{
+  font-family:'Tiro Devanagari Marathi',serif;
+  letter-spacing:.12em;
+  color:var(--saffron-deep);
+  font-size:.95rem;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+}
+.eyebrow::before,.eyebrow::after{content:"॥";color:var(--gold);font-size:1rem;}
+
+/* ---------- Garland divider (signature element) ---------- */
+.garland{
+  height:26px;
+  width:100%;
+  background-repeat:repeat-x;
+  background-size:52px 26px;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='52' height='26' viewBox='0 0 52 26'><path d='M0 4 Q13 22 26 4 Q39 22 52 4' fill='none' stroke='%23C9A227' stroke-width='1.4' opacity='0.55'/><circle cx='6' cy='10' r='3.6' fill='%23E8631C'/><circle cx='16' cy='16' r='3.6' fill='%23E9C766'/><circle cx='26' cy='9' r='3.6' fill='%23E8631C'/><circle cx='36' cy='16' r='3.6' fill='%23E9C766'/><circle cx='46' cy='10' r='3.6' fill='%23E8631C'/></svg>");
+  opacity:.9;
+}
+.garland.flip{transform:scaleY(-1);}
+
+/* ---------- Navbar ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:linear-gradient(180deg,var(--maroon) 0%, var(--maroon-2) 100%);
+  border-bottom:2px solid var(--gold);
+}
+.navbar{
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:1180px;margin:0 auto;padding:10px 24px;
+}
+.brand{display:flex;align-items:center;gap:12px;color:var(--gold-light);}
+.brand .om{
+  width:42px;height:42px;border-radius:50%;
+  border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:var(--gold-light);background:var(--maroon-3);
+  flex-shrink:0;
+}
+.brand-text{line-height:1.2;}
+.brand-text .name{font-family:'Tiro Devanagari Marathi',serif;font-size:1.18rem;color:var(--gold-light);}
+.brand-text .place{font-size:.78rem;color:#e7d3af;opacity:.85;}
+.nav-links{display:flex;gap:22px;flex-wrap:wrap;}
+.nav-links a{
+  color:#f3e3c4;font-size:.94rem;padding:6px 2px;position:relative;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--gold-light);}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:-3px;width:0;height:2px;
+  background:var(--saffron);transition:width .25s;
+}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{
+  background:var(--saffron);color:#fff !important;padding:8px 18px !important;
+  border-radius:20px;font-weight:600;
+}
+.nav-cta::after{display:none;}
+.nav-toggle{display:none;background:none;border:1px solid var(--gold);color:var(--gold-light);
+  font-size:1.4rem;border-radius:8px;padding:2px 10px;}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;min-height:92vh;display:flex;align-items:center;
+  color:#fff;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:linear-gradient(180deg,rgba(20,9,5,.5) 0%,rgba(20,9,5,.68) 55%,rgba(20,9,5,.94) 100%),url("../images/temple-hero.jpg");
+  background-size:cover;background-position:center 28%;background-repeat:no-repeat;
+  animation:kenburns 28s ease-in-out infinite alternate;
+}
+@keyframes kenburns{from{transform:scale(1);}to{transform:scale(1.05);}}
+.hero-content{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 24px;width:100%;}
+.hero-eyebrow{
+  color:var(--gold-light);letter-spacing:.2em;font-size:.85rem;
+  display:flex;align-items:center;gap:12px;margin-bottom:18px;
+  animation:fadeUp .9s ease both;
+}
+.hero-eyebrow .line{width:40px;height:1px;background:var(--gold);}
+.hero-title{
+  font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.12;color:#fff;
+  text-shadow:0 6px 30px rgba(0,0,0,.4);
+  animation:fadeUp 1s .1s ease both;
+}
+.hero-title span{color:var(--gold-light);}
+.hero-sub{
+  max-width:640px;color:#f2e6cd;font-size:1.08rem;margin:18px 0 34px;
+  animation:fadeUp 1s .25s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;animation:fadeUp 1s .4s ease both;}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:30px;
+  font-weight:600;font-size:.98rem;border:1.5px solid transparent;transition:transform .2s,box-shadow .2s,background .2s;
+  cursor:pointer;
+}
+.btn:hover{transform:translateY(-3px);}
+.btn-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--maroon-text);box-shadow:0 12px 30px -10px rgba(201,162,39,.6);}
+.btn-outline{border-color:var(--gold-light);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(4px);}
+.btn-outline:hover{background:rgba(255,255,255,.16);}
+.btn-saffron{background:var(--saffron);color:#fff;box-shadow:0 12px 30px -10px rgba(232,99,28,.6);}
+
+.hero-scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:var(--gold-light);
+  font-size:.8rem;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.85;}
+.hero-scroll .dot{width:1px;height:30px;background:linear-gradient(var(--gold-light),transparent);animation:scrollDown 1.8s infinite;}
+@keyframes scrollDown{0%{opacity:0;transform:translateY(-6px);}50%{opacity:1;}100%{opacity:0;transform:translateY(10px);}}
+
+/* ---------- Sections ---------- */
+section{padding:86px 0;}
+.section-head{text-align:center;max-width:720px;margin:0 auto 48px;}
+.section-head h2{font-size:clamp(1.9rem,3.6vw,2.6rem);}
+.section-head p{color:#5b3e2e;}
+.bg-maroon{background:linear-gradient(160deg,var(--maroon) 0%,var(--maroon-2) 100%);color:#f2e6cd;}
+.bg-maroon h2,.bg-maroon h3,.bg-maroon h4{color:var(--gold-light);}
+.bg-maroon .section-head p{color:#d9c39a;}
+.bg-ivory{background:var(--ivory);}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ---------- About ---------- */
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;}
+.about-photo{position:relative;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);}
+.about-photo img{border-radius:14px;}
+.about-photo::before{
+  content:"";position:absolute;inset:0;border:1.5px solid var(--gold);border-radius:14px;
+  margin:10px;pointer-events:none;
+}
+.about-badge{
+  position:absolute;bottom:-22px;right:-22px;background:var(--saffron);color:#fff;
+  border-radius:50%;width:118px;height:118px;display:flex;align-items:center;justify-content:center;
+  text-align:center;font-family:'Tiro Devanagari Marathi',serif;font-size:.92rem;line-height:1.3;
+  box-shadow:0 14px 30px -8px rgba(232,99,28,.6);border:3px solid var(--ivory);
+}
+.about-text h3{font-size:1.4rem;margin-top:26px;}
+.about-text h3:first-child{margin-top:0;}
+.about-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px;}
+.about-list li{display:flex;gap:10px;align-items:flex-start;color:#4a3121;}
+.about-list li::before{content:"❁";color:var(--saffron);flex-shrink:0;margin-top:2px;}
+
+/* ---------- Gallery ---------- */
+.gallery-grid{
+  columns:3 260px;column-gap:18px;
+}
+.gallery-item{
+  break-inside:avoid;margin-bottom:18px;border-radius:12px;overflow:hidden;
+  position:relative;cursor:zoom-in;box-shadow:0 12px 26px -14px rgba(43,20,12,.4);
+}
+.gallery-item img{transition:transform .5s ease;width:100%;}
+.gallery-item:hover img{transform:scale(1.06);}
+.gallery-item .cap{
+  position:absolute;left:0;right:0;bottom:0;padding:14px 16px 12px;
+  background:linear-gradient(0deg,rgba(20,9,5,.85),transparent);
+  color:#f6e9cc;font-size:.88rem;font-family:'Tiro Devanagari Marathi',serif;
+}
+.gallery-note{
+  margin-top:26px;text-align:center;color:#7a5a3f;font-size:.92rem;background:#fdf0d8;
+  border:1px dashed var(--gold);padding:14px 18px;border-radius:10px;
+}
+/* Lightbox */
+.lightbox{
+  position:fixed;inset:0;background:rgba(15,7,4,.92);display:none;
+  align-items:center;justify-content:center;z-index:999;padding:30px;
+}
+.lightbox.open{display:flex;}
+.lightbox img{max-width:min(92vw,900px);max-height:86vh;border-radius:8px;border:2px solid var(--gold);}
+.lightbox-close{
+  position:absolute;top:24px;right:30px;color:var(--gold-light);font-size:2rem;cursor:pointer;
+  background:none;border:none;
+}
+
+/* ---------- Cards (festivals/seva) ---------- */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+.glass-card{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(233,199,102,.35);
+  border-radius:16px;padding:30px 26px;
+  backdrop-filter:blur(6px);
+  transition:transform .3s,border-color .3s,background .3s;
+  position:relative;overflow:hidden;
+}
+.glass-card:hover{transform:translateY(-8px);border-color:var(--gold-light);background:rgba(255,255,255,.09);}
+.glass-card .icon{
+  width:58px;height:58px;border-radius:50%;background:var(--saffron);
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:18px;color:#fff;
+}
+.glass-card h3{font-size:1.2rem;margin-bottom:8px;}
+.glass-card p{color:#d9c39a;font-size:.93rem;margin:0;}
+
+.light-card{
+  background:var(--ivory);border-radius:16px;padding:30px 26px;
+  box-shadow:0 14px 34px -20px rgba(43,20,12,.35);border:1px solid #f0e0bd;
+  transition:transform .3s,box-shadow .3s;
+}
+.light-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px -18px rgba(43,20,12,.45);}
+.light-card .icon{
+  width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:16px;
+}
+.light-card h3{font-size:1.14rem;}
+.light-card p{color:#5b3e2e;font-size:.92rem;}
+.light-card .btn{margin-top:14px;padding:9px 20px;font-size:.86rem;}
+
+/* ---------- Timings table ---------- */
+.table-wrap{
+  background:var(--ivory);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;border:1px solid #f0e0bd;
+}
+table.pooja-table{width:100%;border-collapse:collapse;}
+.pooja-table th{
+  background:linear-gradient(135deg,var(--maroon),var(--maroon-2));color:var(--gold-light);
+  text-align:left;padding:16px 22px;font-family:'Tiro Devanagari Marathi',serif;font-weight:400;font-size:1.05rem;
+}
+.pooja-table td{padding:15px 22px;border-bottom:1px solid #f0e2c4;color:#4a3121;}
+.pooja-table tr:last-child td{border-bottom:none;}
+.pooja-table tr:hover td{background:#fdf3dd;}
+.pooja-table td.time{color:var(--saffron-deep);font-weight:600;white-space:nowrap;}
+
+/* ---------- Location ---------- */
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+.loc-card{background:var(--ivory);border-radius:16px;padding:26px 28px;box-shadow:var(--shadow);border:1px solid #f0e0bd;}
+.loc-card h3{font-size:1.1rem;display:flex;align-items:center;gap:10px;}
+.loc-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px;}
+.loc-list li{display:flex;justify-content:space-between;gap:14px;font-size:.94rem;color:#4a3121;border-bottom:1px dashed #eadcb9;padding-bottom:10px;}
+.loc-list li b{color:var(--maroon);font-family:'Tiro Devanagari Marathi',serif;font-weight:400;}
+.map-embed{border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:3px solid var(--ivory);}
+.map-embed iframe{width:100%;height:420px;border:0;display:block;}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+.contact-item{
+  background:var(--ivory);border-radius:14px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start;
+  box-shadow:0 10px 24px -16px rgba(43,20,12,.3);border:1px solid #f0e0bd;
+}
+.contact-item .icon{
+  width:46px;height:46px;flex-shrink:0;border-radius:50%;background:var(--saffron);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.15rem;
+}
+.contact-item h4{font-size:1rem;margin-bottom:4px;}
+.contact-item p{margin:0;color:#5b3e2e;font-size:.93rem;}
+.contact-item a.val{color:var(--saffron-deep);font-weight:600;}
+.notice-pill{
+  display:inline-block;background:#fdf0d8;border:1px dashed var(--gold);color:#8a5a1f;
+  font-size:.82rem;padding:3px 10px;border-radius:20px;margin-top:6px;
+}
+
+/* ---------- News ---------- */
+.news-item{
+  display:flex;gap:18px;padding:20px 0;border-bottom:1px solid #eadcb9;
+}
+.news-item:last-child{border-bottom:none;}
+.news-date{
+  flex-shrink:0;width:74px;text-align:center;background:var(--maroon);color:var(--gold-light);
+  border-radius:10px;padding:10px 6px;font-family:'Tiro Devanagari Marathi',serif;
+}
+.news-date .d{font-size:1.3rem;line-height:1;}
+.news-date .m{font-size:.72rem;letter-spacing:.06em;}
+.news-body h4{font-size:1.02rem;margin-bottom:4px;}
+.news-body p{margin:0;color:#5b3e2e;font-size:.92rem;}
+.news-tag{font-size:.72rem;color:var(--saffron-deep);text-transform:uppercase;letter-spacing:.06em;}
+
+/* ---------- FAQ ---------- */
+.faq-item{
+  border-bottom:1px solid #eadcb9;
+}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:20px 4px;cursor:pointer;font-family:'Tiro Devanagari Marathi',serif;font-size:1.05rem;color:var(--maroon);
+}
+.faq-q .plus{color:var(--saffron);font-size:1.3rem;transition:transform .3s;flex-shrink:0;}
+.faq-item.open .plus{transform:rotate(135deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;color:#5b3e2e;font-size:.94rem;}
+.faq-a p{padding:0 4px 20px;margin:0;}
+
+/* ---------- Social ---------- */
+.social-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+.social-pill{
+  display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(233,199,102,.35);padding:12px 20px;border-radius:30px;color:#f2e6cd;font-size:.92rem;
+}
+.social-pill.disabled{opacity:.55;}
+.social-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);}
+
+/* ---------- Footer ---------- */
+footer{background:var(--maroon-text);color:#e7d3af;padding:60px 0 24px;}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;}
+.footer-brand{display:flex;gap:12px;align-items:center;margin-bottom:14px;}
+.footer-brand .om{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold-light);font-size:22px;}
+.footer-brand .name{font-family:'Tiro Devanagari Marathi',serif;font-size:1.15rem;color:var(--gold-light);}
+footer h5{color:var(--gold-light);font-family:'Tiro Devanagari Marathi',serif;font-size:1.02rem;margin-bottom:16px;font-weight:400;}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;}
+footer a{color:#e7d3af;font-size:.92rem;opacity:.9;}
+footer a:hover{color:var(--gold-light);}
+.footer-bottom{
+  border-top:1px solid rgba(233,199,102,.2);margin-top:44px;padding-top:22px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem;color:#c9ae82;
+}
+
+/* ---------- Back to top ---------- */
+.to-top{
+  position:fixed;bottom:26px;right:26px;width:48px;height:48px;border-radius:50%;
+  background:var(--saffron);color:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 26px -8px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+  z-index:90;font-size:1.2rem;border:none;cursor:pointer;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-4px);}
+
+/* ---------- Responsive ---------- */
+@media (max-width:920px){
+  .about-grid,.loc-grid,.contact-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .gallery-grid{columns:2 200px;}
+}
+@media (max-width:760px){
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;background:var(--maroon);
+    flex-direction:column;padding:18px 24px;gap:14px;border-bottom:2px solid var(--gold);
+    display:none;
+  }
+  .nav-links.open{display:flex;}
+  .nav-toggle{display:block;}
+  section{padding:60px 0;}
+  .gallery-grid{columns:1 100%;}
+}
